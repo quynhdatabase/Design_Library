@@ -1,0 +1,243 @@
+[submodule "axi/verilog-axi"]
+	path = axi/verilog-axi
+	url = https://github.com/alexforencich/verilog-axi
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "axis/verilog-axis"]
+	path = axis/verilog-axis
+	url = https://github.com/alexforencich/verilog-axis
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cam/verilog-cam"]
+	path = cam/verilog-cam
+	url = https://github.com/alexforencich/verilog-cam
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "dsp/verilog-dsp"]
+	path = dsp/verilog-dsp
+	url = https://github.com/alexforencich/verilog-dsp
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "ethernet/verilog-ethernet"]
+	path = ethernet/verilog-ethernet
+	url = https://github.com/alexforencich/verilog-ethernet
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "flowgen/verilog-flowgen"]
+	path = flowgen/verilog-flowgen
+	url = https://github.com/alexforencich/verilog-flowgen
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "ft245/verilog-ft245"]
+	path = ft245/verilog-ft245
+	url = https://github.com/alexforencich/verilog-ft245
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "i2c/verilog-i2c"]
+	path = i2c/verilog-i2c
+	url = https://github.com/alexforencich/verilog-i2c
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "lfsr/verilog-lfsr"]
+	path = lfsr/verilog-lfsr
+	url = https://github.com/alexforencich/verilog-lfsr
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "mersenne/verilog-mersenne"]
+	path = mersenne/verilog-mersenne
+	url = https://github.com/alexforencich/verilog-mersenne
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "pcie/verilog-pcie"]
+	path = pcie/verilog-pcie
+	url = https://github.com/alexforencich/verilog-pcie
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "uart/verilog-uart"]
+	path = uart/verilog-uart
+	url = https://github.com/alexforencich/verilog-uart
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "wishbone/verilog-wishbone"]
+	path = wishbone/verilog-wishbone
+	url = https://github.com/alexforencich/verilog-wishbone
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cocotb/cocotbext-axi"]
+	path = cocotb/cocotbext-axi
+	url = https://github.com/alexforencich/cocotbext-axi
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cocotb/cocotbext-eth"]
+	path = cocotb/cocotbext-eth
+	url = https://github.com/alexforencich/cocotbext-eth
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cocotb/cocotbext-i2c"]
+	path = cocotb/cocotbext-i2c
+	url = https://github.com/alexforencich/cocotbext-i2c
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cocotb/cocotbext-pcie"]
+	path = cocotb/cocotbext-pcie
+	url = https://github.com/alexforencich/cocotbext-pcie
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cocotb/cocotbext-uart"]
+	path = cocotb/cocotbext-uart
+	url = https://github.com/alexforencich/cocotbext-uart
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "spi/spi-master"]
+	path = spi/spi-master
+	url = https://github.com/nandland/spi-master
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "qspi/qspiflash"]
+	path = qspi/qspiflash
+	url = https://github.com/ZipCPU/qspiflash
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "axi2apb/pulp-axi"]
+	path = axi2apb/pulp-axi
+	url = https://github.com/pulp-platform/axi
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "common/common_cells"]
+	path = common/common_cells
+	url = https://github.com/pulp-platform/common_cells
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "axi2ahb/Cores-VeeR-EL2"]
+	path = axi2ahb/Cores-VeeR-EL2
+	url = https://github.com/chipsalliance/Cores-VeeR-EL2
+	shallow = true
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "ddr4/litedram"]
+	path = ddr4/litedram
+	url = https://github.com/enjoy-digital/litedram
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "arm/amber"]
+	path = arm/amber
+	url = https://github.com/freecores/amber
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "riscv/ibex"]
+	path = riscv/ibex
+	url = https://github.com/lowRISC/ibex
+	shallow = true
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "riscv/cv32e40p"]
+	path = riscv/cv32e40p
+	url = https://github.com/openhwfoundation/cv32e40p
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "riscv/cva6"]
+	path = riscv/cva6
+	url = https://github.com/openhwfoundation/cva6
+	shallow = true
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "riscv/serv"]
+	path = riscv/serv
+	url = https://github.com/olofk/serv
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "pcie/litepcie"]
+	path = pcie/litepcie
+	url = https://github.com/enjoy-digital/litepcie
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "dma/iDMA"]
+	path = dma/iDMA
+	url = https://github.com/pulp-platform/iDMA
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "h264/nova"]
+	path = h264/nova
+	url = https://github.com/freecores/nova
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "sha256/sha256"]
+	path = sha256/sha256
+	url = https://github.com/secworks/sha256
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "jpeg/core_jpeg"]
+	path = jpeg/core_jpeg
+	url = https://github.com/ultraembedded/core_jpeg
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "jpeg/jpegencode"]
+	path = jpeg/jpegencode
+	url = https://github.com/freecores/jpegencode
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "eeprom/i2c-eeprom"]
+	path = eeprom/i2c-eeprom
+	url = https://github.com/mcgodfrey/i2c-eeprom
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "vga/display_controller"]
+	path = vga/display_controller
+	url = https://github.com/projf/display_controller
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "timer/apb_adv_timer"]
+	path = timer/apb_adv_timer
+	url = https://github.com/pulp-platform/apb_adv_timer
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "timer/apb_timer"]
+	path = timer/apb_timer
+	url = https://github.com/pulp-platform/apb_timer
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "gpio/apb_gpio"]
+	path = gpio/apb_gpio
+	url = https://github.com/pulp-platform/apb_gpio
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "debug/riscv-dbg"]
+	path = debug/riscv-dbg
+	url = https://github.com/pulp-platform/riscv-dbg
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "irq/rv_plic"]
+	path = irq/rv_plic
+	url = https://github.com/pulp-platform/rv_plic
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "sdcard/sdspi"]
+	path = sdcard/sdspi
+	url = https://github.com/ZipCPU/sdspi
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "can/can"]
+	path = can/can
+	url = https://github.com/freecores/can
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "mipi/mipi-csi-2"]
+	path = mipi/mipi-csi-2
+	url = https://github.com/hdl-util/mipi-csi-2
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "aes/aes"]
+	path = aes/aes
+	url = https://github.com/secworks/aes
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "trng/trng"]
+	path = trng/trng
+	url = https://github.com/secworks/trng
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "cordic/cordic"]
+	path = cordic/cordic
+	url = https://github.com/ZipCPU/cordic
+	ignore = all
+	fetchRecurseSubmodules = false
