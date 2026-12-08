@@ -241,3 +241,35 @@
 	url = https://github.com/ZipCPU/cordic
 	ignore = all
 	fetchRecurseSubmodules = false
+[submodule "gpu/vortex"]
+	path = gpu/vortex
+	url = https://github.com/vortexgpgpu/vortex
+	shallow = true
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "dpu/nvdla-hw"]
+	path = dpu/nvdla-hw
+	url = https://github.com/nvdla/hw
+	shallow = true
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "arith/cvfpu"]
+	path = arith/cvfpu
+	url = https://github.com/openhwgroup/cvfpu
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "arith/fpu"]
+	path = arith/fpu
+	url = https://github.com/dawsonjon/fpu
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "arith/verilog_fixed_point_math_library"]
+	path = arith/verilog_fixed_point_math_library
+	url = https://github.com/freecores/verilog_fixed_point_math_library
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "rsa/modexpng"]
+	path = rsa/modexpng
+	url = https://git.cryptech.is/core/math/modexpng.git
+	ignore = all
+	fetchRecurseSubmodules = false

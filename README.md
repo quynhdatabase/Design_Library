@@ -209,6 +209,46 @@ Ghi chú:
 |---|---|---|---|
 | `cordic/cordic` | [ZipCPU/cordic](https://github.com/ZipCPU/cordic) | GPL-3 (generator) / LGPL-3 (RTL sinh ra) | Bộ sinh CORDIC tham số hoá: sin/cos, xoay vector, chuyển rect→polar, có ước lượng sai số. Dùng cho tính toán góc/hướng trong điều khiển bay hoặc NCO |
 
+### RSA (RSA-1024 / RSA-2048)
+
+| Thư mục | Repo | License | Mô tả |
+|---|---|---|---|
+| `rsa/modexpng` | [Cryptech modexpng](https://git.cryptech.is/core/math/modexpng.git) | BSD-3-Clause | Lõi lũy thừa modulo (phép toán chính của RSA), dùng Montgomery, hỗ trợ CRT (Garner) và blinding chống side-channel. Key tối đa 4096 bit, nên dùng được cho cả RSA-1024 và RSA-2048. Đã chạy thật trong HSM CrypTech Alpha (Artix-7) |
+
+> modexpng tối ưu cho DSP48E1/BRAM của Xilinx 7-series, nhưng có sẵn wrapper `*_generic.v` cho FPGA hoặc ASIC khác. Lõi chỉ làm phép `M^e mod N`; việc padding (PKCS#1 / OAEP / PSS), băm và sinh khoá phải làm ở phần mềm. Submodule này lấy từ `git.cryptech.is`, không phải GitHub.
+>
+> Đã cân nhắc nhưng không chọn [secworks/modexp](https://github.com/secworks/modexp), vì README của chính repo ghi là "Really broken. Does NOT work".
+
+### GPU
+
+| Thư mục | Repo | License | Mô tả |
+|---|---|---|---|
+| `gpu/vortex` | [vortexgpgpu/vortex](https://github.com/vortexgpgpu/vortex) | Apache-2.0 | GPGPU mã nguồn mở dựa trên RISC-V (Georgia Tech), hỗ trợ OpenCL, có driver và simulator (simx). Chạy trên FPGA Xilinx/Altera, phát triển rất tích cực. Shallow clone (~270 MB) |
+
+> Vortex có các submodule lồng nhau (`third_party/cvfpu`, `hardfloat`, `softfloat`, `ramulator`...) chưa được tải. Khi cần: `git -C gpu/vortex submodule update --init --recursive`.
+>
+> Phương án khác: [jbush001/NyuziProcessor](https://github.com/jbush001/NyuziProcessor) (GPGPU, Apache-2.0), [VerticalResearchGroup/miaow](https://github.com/VerticalResearchGroup/miaow) (GPU tương thích AMD Southern Islands, BSD-3, cũ), [hughperkins/VeriGPU](https://github.com/hughperkins/VeriGPU) (MIT, đang ở giai đoạn đầu).
+
+### DPU (Deep-learning Processing Unit)
+
+| Thư mục | Repo | License | Mô tả |
+|---|---|---|---|
+| `dpu/nvdla-hw` | [nvdla/hw](https://github.com/nvdla/hw) | NVIDIA Open NVDLA License | Bộ tăng tốc deep learning của NVIDIA: convolution, activation, pooling, normalization. Có cấu hình nv_full, nv_large, nv_small, kèm cmodel, testbench và hướng dẫn tích hợp. Shallow clone |
+
+> RTL ở `vmod/` cần sinh bằng tool `tmake` trước khi dùng. Nhánh `nv_small` nhỏ gọn hơn, phù hợp FPGA. Repo đã ngừng phát triển từ 2022 nhưng vẫn là DLA mở hoàn chỉnh nhất.
+>
+> Phương án khác: [ucb-bar/gemmini](https://github.com/ucb-bar/gemmini) (systolic array, Chisel), [apache/tvm-vta](https://github.com/apache/tvm-vta) (HLS/Chisel), [jofrfu/tinyTPU](https://github.com/jofrfu/tinyTPU) (VHDL). DPU của Xilinx (Vitis AI) là IP đóng, chỉ phân phối dạng netlist mã hoá.
+
+### Số học: multiplier / divider / FPU (thư mục `arith/`)
+
+| Thư mục | Repo | License | Mô tả |
+|---|---|---|---|
+| `arith/cvfpu` | [openhwgroup/cvfpu](https://github.com/openhwgroup/cvfpu) (FPnew) | Apache-2.0 / Solderpad | FPU tham số hoá (FP64/32/16/8, bfloat16): FMA, chia, căn bậc hai, so sánh, chuyển đổi. Có SIMD, pipeline cấu hình được. Dùng trong CVA6, Snitch, Vortex. Cần `common/common_cells` |
+| `arith/fpu` | [dawsonjon/fpu](https://github.com/dawsonjon/fpu) | MIT | Các khối IEEE-754 đơn giản và tách rời: adder, multiplier, divider (single và double), chuyển đổi int↔float. Dễ đọc, dễ tích hợp, có testbench so với kết quả phần mềm |
+| `arith/verilog_fixed_point_math_library` | [freecores/verilog_fixed_point_math_library](https://github.com/freecores/verilog_fixed_point_math_library) | LGPL-2.1 | Nhân và chia số fixed-point (định dạng Q tham số hoá): `qmult`, `qmults` (nhân tuần tự), `qdiv`, `qadd` |
+
+> Nhân/chia số nguyên: các core RISC-V trong thư viện đều có sẵn khối M-extension có thể tách ra dùng, ví dụ `riscv/ibex/rtl/ibex_multdiv_fast.sv` và `ibex_multdiv_slow.sv`, hoặc `riscv/cv32e40p/rtl/cv32e40p_mult.sv` và `cv32e40p_alu_div.sv`. Với FPGA, nhân số nguyên nên để tool suy ra DSP slice từ toán tử `*`.
+
 ### SPI / QSPI
 
 | Thư mục | Repo | License | Mô tả |
