@@ -65,7 +65,17 @@ Ghi chú:
 |---|---|---|---|
 | `ddr4/litedram` | [enjoy-digital/litedram](https://github.com/enjoy-digital/litedram) | BSD-2-Clause | DRAM controller của LiteX (SDR → DDR4, LPDDR4/5). DDR4 trên Xilinx UltraScale/UltraScale+ qua PHY `litedram/phy/usddrphy.py`. Viết bằng Migen (Python): sinh Verilog bằng `litedram_gen` (xem `examples/`), cần Python + Migen/LiteX |
 
-> Phương án khác (chỉ DDR3): [ultraembedded/core_ddr3_controller](https://github.com/ultraembedded/core_ddr3_controller), [AngeloJacobo/UberDDR3](https://github.com/AngeloJacobo/UberDDR3) (GPL-3.0). [OpenCores ddr4_controller](https://opencores.org/projects/ddr4_controller) mới ở giai đoạn lên kế hoạch.
+| `ddr4/UberDDR4` | [AngeloJacobo/UberDDR4](https://github.com/AngeloJacobo/UberDDR4) | **GPL-3.0** | **Verilog.** Controller + PHY DDR4 hoàn chỉnh, giao tiếp DFI 3.1 giữa controller và PHY, cổng Wishbone B4 pipelined (có wrapper AXI4). Tỉ lệ 1:4, chạy được DDR4-2400 trên Kintex UltraScale (PHY native BITSLICE), có BIST, đã chạy Linux trên board AXKU3. Có formal (SymbiYosys) và regression 26 cấu hình với mô hình DDR4 của Micron. Phát triển tiếp từ UberDDR3 |
+| `ddr4/oprecomp-ddr4` | [oprecomp/DDR4_controller](https://github.com/oprecomp/DDR4_controller) | Apache-2.0 | **SystemVerilog.** Controller DDR4 của TU Kaiserslautern (dự án EU OPRECOMP), chuyển từ controller DDR3 vốn thiết kế cho ASIC. Có bank FSM, rank FSM, cmd mux, giao tiếp AXI. PHY dùng MIG "PHY only" của Xilinx (sinh bằng Vivado 2019.1). Đã test trên board HTG-VKUS-V095 với DIMM DDR4. Ngừng cập nhật từ 2021 |
+| `ddr4/OpenDRAM` | [FanosResearch/OpenDRAM](https://github.com/FanosResearch/OpenDRAM) | Solderpad 0.51 | **SystemVerilog.** Soft memory controller DDR4 hiệu năng cao (bài báo FPT 2025), có 5 phiên bản command scheduler để so sánh. Thay controller trong MIG của AMD bằng cách patch file MIG (Vivado 2022.1), giữ lại PHY của MIG. Có mô phỏng chạy theo memory trace |
+
+> Chọn theo nhu cầu:
+>
+> - Muốn RTL mở hoàn toàn, kể cả PHY: **UberDDR4**, nhưng license là GPL-3.
+> - Cần license thoáng: **oprecomp-ddr4** hoặc **OpenDRAM**. Cả hai đều phụ thuộc PHY của MIG Xilinx/AMD.
+> - Dùng được cả ngoài Xilinx: **litedram**, nhưng viết bằng Migen.
+>
+> Phương án khác (chỉ DDR3): [ultraembedded/core_ddr3_controller](https://github.com/ultraembedded/core_ddr3_controller), [AngeloJacobo/UberDDR3](https://github.com/AngeloJacobo/UberDDR3) (GPL-3.0). [ananthbhat94/DDR4MemoryController](https://github.com/ananthbhat94/DDR4MemoryController) (SV) chỉ là đồ án môn học: không có PHY, testbench rất sơ sài.
 
 ### ARM core
 
@@ -117,7 +127,7 @@ Ghi chú:
 |---|---|---|---|
 | `h264/nova` | [freecores/nova](https://github.com/freecores/nova) (mirror [OpenCores nova](https://opencores.org/projects/nova)) | Xem OpenCores (LGPL) | Bộ **giải mã** H.264 Baseline bằng Verilog. Tài liệu trong `doc/nova_spec.doc` |
 
-> Không có core H.264 mã nguồn mở nào ở mức sản phẩm. `nova` đã cũ (2014), cần tự verify kỹ. Không có encoder Verilog đáng tin: [OpenCores oc-h264-encoder](https://opencores.org/projects/oc-h264-encoder) dang dở, [hardh264](https://github.com/bcattle/hardh264/) viết bằng VHDL. Với sản phẩm thật nên dùng hard codec (VCU trên Zynq UltraScale+ EV) hoặc IP thương mại.
+> Không có core H.264 mã nguồn mở nào ở mức sản phẩm. `nova` đã cũ (2014), cần tự verify kỹ. Không có encoder Verilog đáng tin: [OpenCores oc-h264-encoder](https://opencores.org/projects/oc-h264-encoder) dang dở, [hardh264](https://github.com/bcattle/hardh264/) viết bằng VHDL. [openasic-org/xk264](https://github.com/openasic-org/xk264) là encoder H.264 viết bằng Verilog, khá đầy đủ, nhưng repo không có license, nên mặc định không được phép dùng lại nếu chưa xin tác giả. Với sản phẩm thật nên dùng hard codec (VCU trên Zynq UltraScale+ EV) hoặc IP thương mại.
 
 ### SHA-256
 
@@ -196,7 +206,13 @@ Ghi chú:
 
 > Phương án khác: [aquaxis/aq_mipi_csi2rx_ultrascaleplus](https://github.com/aquaxis/aq_mipi_csi2rx_ultrascaleplus) (MIT, cho UltraScale+), [hellgate202/csi2_rx](https://github.com/hellgate202/csi2_rx) (GPL-3).
 >
-> **ISP** (debayer, AWB, gamma...): chưa có IP mã nguồn mở đủ tốt để thêm. [openasic-org/xkISP](https://github.com/openasic-org/xkISP) đầy đủ nhưng viết bằng HLS và license không rõ ràng. Để tham khảo có thể xem [bxinquan/nios2_cam_isp_demo](https://github.com/bxinquan/nios2_cam_isp_demo) (MIT).
+### ISP (Image Signal Processor)
+
+| Thư mục | Repo | License | Mô tả |
+|---|---|---|---|
+| `isp/mini-isp` | [amd/mini-isp](https://github.com/amd/mini-isp) | MIT | **SystemVerilog.** ISP tối giản của AMD cho FPGA, giao tiếp AXI-Stream video + AXI-Lite. Pipeline gồm: decompanding, black level, demosaic (debayer), color gain/AWB, CCM, gamma, histogram stretch/tone mapping. Có model Python, script tune camera, thiết kế Vivado và driver cho board AMD. Đang phát triển tích cực |
+
+> Ghép với `mipi/mipi-csi-2`: CSI-2 RX → RAW → `mini-isp` → RGB. Phương án khác: [openasic-org/xkISP](https://github.com/openasic-org/xkISP) (đầy đủ hơn nhưng viết bằng HLS, license không rõ), [bxinquan/nios2_cam_isp_demo](https://github.com/bxinquan/nios2_cam_isp_demo) (Verilog, MIT, demo cũ).
 
 ### Mã hoá / bảo mật (secworks, BSD-2)
 
@@ -236,10 +252,13 @@ Ghi chú:
 | Thư mục | Repo | License | Mô tả |
 |---|---|---|---|
 | `dpu/nvdla-hw` | [nvdla/hw](https://github.com/nvdla/hw) | NVIDIA Open NVDLA License | Bộ tăng tốc deep learning của NVIDIA: convolution, activation, pooling, normalization. Có cấu hình nv_full, nv_large, nv_small, kèm cmodel, testbench và hướng dẫn tích hợp. Shallow clone |
+| `dpu/sauria` | [bsc-loca/sauria](https://github.com/bsc-loca/sauria) | Solderpad 2.1 (Apache-2.0) | **SystemVerilog.** Bộ tăng tốc CNN của Barcelona Supercomputing Center, lõi là systolic array GEMM (mặc định 8×16 = 128 PE, FP16), tính convolution và GEMM với kích thước bất kỳ. Tham số hoá được kích thước mảng, bộ nhớ local và định dạng số. Có DMA, giao tiếp AXI. Nhẹ hơn NVDLA nhiều, hợp với FPGA |
 
-> RTL ở `vmod/` cần sinh bằng tool `tmake` trước khi dùng. Nhánh `nv_small` nhỏ gọn hơn, phù hợp FPGA. Repo đã ngừng phát triển từ 2022 nhưng vẫn là DLA mở hoàn chỉnh nhất.
+> NVDLA: RTL ở `vmod/` cần sinh bằng tool `tmake` trước khi dùng. Nhánh `nv_small` nhỏ gọn hơn, phù hợp FPGA. Repo đã ngừng phát triển từ 2022 nhưng vẫn là DLA mở hoàn chỉnh nhất.
 >
-> Phương án khác: [ucb-bar/gemmini](https://github.com/ucb-bar/gemmini) (systolic array, Chisel), [apache/tvm-vta](https://github.com/apache/tvm-vta) (HLS/Chisel), [jofrfu/tinyTPU](https://github.com/jofrfu/tinyTPU) (VHDL). DPU của Xilinx (Vitis AI) là IP đóng, chỉ phân phối dạng netlist mã hoá.
+> SAURIA có submodule lồng (`pulp_platform/axi`, `common_cells`, `fpnew`, `redma`, `tools/verilator`) chưa được tải. Khi cần: `git -C dpu/sauria submodule update --init --recursive`.
+>
+> Phương án khác: [ucb-bar/gemmini](https://github.com/ucb-bar/gemmini) (systolic array, Chisel), [apache/tvm-vta](https://github.com/apache/tvm-vta) (HLS/Chisel), [jofrfu/tinyTPU](https://github.com/jofrfu/tinyTPU) (VHDL), [thousrm/universal_NPU-CNN_accelerator](https://github.com/thousrm/universal_NPU-CNN_accelerator) (Verilog, MIT, đồ án nhỏ). DPU của Xilinx (Vitis AI) là IP đóng, chỉ phân phối dạng netlist mã hoá.
 
 ### Số học: multiplier / divider / FPU (thư mục `arith/`)
 

@@ -41,6 +41,9 @@ Chú thích mức độ kiểm thử:
 | `common/common_cells` | SystemVerilog 94% | 822 | 212 | 2026-09-18 | 🟢 SV + formal + CI |
 | `axi2ahb/Cores-VeeR-EL2` | SystemVerilog 55%, Python 18%, C 14% | 358 | 122 | 2026-12-08 | 🟢 cocotb/pyuvm + CI |
 | `ddr4/litedram` | Python 98% | 599 | 171 | 2026-11-24 | 🟢 Migen unittest + CI |
+| `ddr4/UberDDR4` | Verilog 68%, SystemVerilog 13%, Python 10% | 24 | 3 | 2026-12-02 | 🟢 formal + regression với mô hình Micron |
+| `ddr4/oprecomp-ddr4` | SystemVerilog 79%, Tcl 7% | 87 | 14 | 2021-02-04 | 🟡 SV tb + MIG PHY + mô hình DRAM |
+| `ddr4/OpenDRAM` | SystemVerilog 97% | 26 | 3 | 2026-10-14 | 🟡 SV tb chạy memory trace + AXI VIP |
 | `arm/amber` | Verilog 66%, Assembly 18%, C 13% | 19 | 8 | 2013-05-20 | 🟡 Verilog + chương trình test |
 | `riscv/serv` | Verilog 79%, Tcl 5% | 1938 | 274 | 2026-08-25 | 🟢 Verilator + RISCOF + CI |
 | `riscv/ibex` | SystemVerilog 73%, Python 11%, C++ 7% | 2214 | 854 | 2026-12-02 | 🟢 UVM + riscv-dv + cosim |
@@ -62,11 +65,13 @@ Chú thích mức độ kiểm thử:
 | `sdcard/sdspi` | Verilog 85%, C 9%, C++ 3% | 429 | 73 | 2026-11-13 | 🟢 Verilator C++ + formal |
 | `can/can` | Verilog 96% | 43 | 18 | 2006-04-25 | 🟠 Verilog directed |
 | `mipi/mipi-csi-2` | SystemVerilog 95%, Python 4% | 80 | 20 | 2020-06-22 | 🟠 SV + ModelSim |
+| `isp/mini-isp` | SystemVerilog 39%, Python 32%, Tcl 23% | 158 | 32 | 2026-11-30 | 🟢 cocotb/pytest từng khối + CI |
 | `aes/aes` | Verilog 66%, Python 32% | 476 | 155 | 2026-12-01 | 🟢 Verilog self-checking + CI |
 | `trng/trng` | Verilog 82%, Python 17% | 86 | 21 | 2020-10-08 | 🟡 Verilog self-checking |
 | `cordic/cordic` | C++ 60%, Verilog 21%, C 12% | 130 | 27 | 2024-11-12 | 🟡 Verilator C++ |
 | `gpu/vortex` | C++ 29%, Verilog 27%, SV 15% | 2473 | 608 | 2026-12-08 | 🟢 Verilator + simx + regression + CI |
 | `dpu/nvdla-hw` | Verilog 90%, C++ 6%, C 4% | 2224 | 662 | 2018-04-19 | 🟢 trace-based + cmodel |
+| `dpu/sauria` | SystemVerilog 70%, Python 23% | 127 | 27 | 2026-11-25 | 🟢 Verilator/VCS + stimuli Python + CI |
 | `arith/cvfpu` | SystemVerilog 90%, Python 10% | 661 | 188 | 2026-12-08 | 🔴 không có trong repo |
 | `arith/fpu` | Verilog 76%, Python 23% | 769 | 157 | 2021-12-04 | 🟡 Verilog + vector ngẫu nhiên so với C |
 | `arith/verilog_fixed_point_math_library` | Verilog 100% | 149 | 44 | 2014-05-26 | 🟠 Verilog directed |
@@ -126,6 +131,21 @@ Phân loại theo thế hệ:
   - `bench/` là thiết kế mẫu chạy trên LiteX sim (Verilator) hoặc board thật.
   - Có CI.
 
+### DDR4 (Verilog/SV)
+
+- **`ddr4/UberDDR4`**:
+  - `testbench/ddr4_sim_top.sv` nối controller + PHY với **mô hình DDR4 của Micron**. Mô hình này không đi kèm repo: phải tải bằng `setup_micron_model.sh` và tuân theo license của Micron.
+  - Chạy trên Vivado xsim. `regression_test.sh` gồm ma trận 26 cấu hình (độ trễ fly-by, cách ánh xạ địa chỉ, PHY native/component) để kiểm tra FSM calibration.
+  - `formal/` dùng SymbiYosys (`ddr4_singleconfig.sby`, `ddr4_multiconfig.sby`) kèm property Wishbone slave để kiểm tra timing lệnh của controller.
+  - Có BIST trên phần cứng.
+- **`ddr4/oprecomp-ddr4`**:
+  - `validation/tb_ddr4_mem_ch_top` là testbench toàn kênh: traffic generator → AXI → controller → Xilinx PHY → mô hình DRAM.
+  - `validation/tb_ddr4_ch_ctrl` là testbench tổng hợp được, chạy trên FPGA.
+  - Cần Vivado và ModelSim 2019.1 để sinh IP PHY và thư viện mô phỏng.
+- **`ddr4/OpenDRAM`**:
+  - Môi trường mô phỏng trong Vivado dùng **AMD AXI VIP** phát lại memory trace (`benchmarks/`) vào controller + MIG PHY.
+  - Log kết quả lưu ở `results/` để so hiệu năng giữa các phiên bản scheduler.
+
 ### CPU core
 
 - **`riscv/ibex`**:
@@ -165,6 +185,10 @@ Phân loại theo thế hệ:
 - **`spi/spi-master`**: testbench directed `Verilog/sim/*_TB.sv` và `VHDL/sim/*_TB.vhd`, gửi vài byte rồi xem waveform. Không tự kiểm tra, không có CI.
 - **`can/can`**: `bench/verilog/can_testbench.v` mô phỏng hai node CAN trên cùng bus, chạy chuỗi task directed (gửi/nhận frame, lỗi, arbitration). Phải kiểm tra qua log.
 - **`eeprom/i2c-eeprom`**: `testbench.v` directed đơn giản.
+- **`isp/mini-isp`**:
+  - Mỗi khối RTL có một test **cocotb** riêng (`python/tb/test_*.py`: demosaic, ccm, gamma, linebuffer, skidbuffer...), cộng `test_isp.py` chạy toàn pipeline. Dùng `cocotbext-axi` cho AXI-Stream/AXI-Lite.
+  - Kết quả RTL được so với model Python (`python/isp.py`), chạy qua pytest.
+  - `python/test/` test riêng phần model Python. Có CI (`cicd.yml`) chạy trong Docker.
 - **`mipi/mipi-csi-2`**: `test/camera_tb.sv` và `d_phy_receiver_tb.sv` phát packet CSI-2 giả lập vào bộ thu. Chạy bằng ModelSim, không có CI.
 
 ### Video, codec
@@ -195,6 +219,11 @@ Phân loại theo thế hệ:
   - Testbench (`verif/sim`, VCS hoặc Verilator) phát lại trace rồi so kết quả bộ nhớ với golden output từ **cmodel** C++ (`cmod/`).
   - `verif/synth_tb` là testbench tổng hợp được để chạy trên FPGA.
   - Phải build qua `tools/bin/tmake` trước.
+
+- **`dpu/sauria`**:
+  - Script Python (`test/stimuli`) sinh stimuli và golden output cho các phép convolution/GEMM.
+  - `test/tb/tb_sauria_subsystem.sv` nạp stimuli, chạy accelerator rồi so kết quả. Chạy được trên **Verilator 4.224** (`test/verilator`, khuyên dùng đúng bản này) hoặc VCS/Questa (`test/vcs`).
+  - Có CI GitLab (`.gitlab-ci.yml`, `test/ci`). Cần tải submodule lồng trước khi chạy.
 
 ### Số học
 

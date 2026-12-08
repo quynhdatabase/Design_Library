@@ -273,3 +273,28 @@
 	url = https://git.cryptech.is/core/math/modexpng.git
 	ignore = all
 	fetchRecurseSubmodules = false
+[submodule "ddr4/UberDDR4"]
+	path = ddr4/UberDDR4
+	url = https://github.com/AngeloJacobo/UberDDR4
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "ddr4/oprecomp-ddr4"]
+	path = ddr4/oprecomp-ddr4
+	url = https://github.com/oprecomp/DDR4_controller
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "ddr4/OpenDRAM"]
+	path = ddr4/OpenDRAM
+	url = https://github.com/FanosResearch/OpenDRAM
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "isp/mini-isp"]
+	path = isp/mini-isp
+	url = https://github.com/amd/mini-isp
+	ignore = all
+	fetchRecurseSubmodules = false
+[submodule "dpu/sauria"]
+	path = dpu/sauria
+	url = https://github.com/bsc-loca/sauria
+	ignore = all
+	fetchRecurseSubmodules = false
