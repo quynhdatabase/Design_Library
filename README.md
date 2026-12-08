@@ -2,6 +2,8 @@
 
 Thư viện IP Verilog/SystemVerilog và mô hình kiểm thử cocotb, quản lý dưới dạng git submodule.
 
+Thông tin chi tiết từng submodule (ngôn ngữ, số sao, fork, commit cuối, testbench và kiến trúc testbench): xem [SUBMODULES.md](SUBMODULES.md).
+
 ## Cài đặt
 
 ```powershell
